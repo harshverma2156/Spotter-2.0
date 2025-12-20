@@ -18,7 +18,7 @@ class ChartActivity : AppCompatActivity() {
 
         val barChart = findViewById<BarChart>(R.id.barChart)
 
-        // Sample Data (Modify this based on API data)
+        
         val barEntries = ArrayList<BarEntry>()
         barEntries.add(BarEntry(0f, 1f))
         barEntries.add(BarEntry(1f, 1f))
@@ -27,22 +27,19 @@ class ChartActivity : AppCompatActivity() {
         barEntries.add(BarEntry(4f, 0f))
 
         val dataSet = BarDataSet(barEntries, "Events")
-        dataSet.colors = ColorTemplate.COLORFUL_COLORS.toList() // Set colors for bars
+        dataSet.colors = ColorTemplate.COLORFUL_COLORS.toList() 
 
         val barData = BarData(dataSet)
         barChart.data = barData
 
-        // Customize Chart
         barChart.description.isEnabled = false
         barChart.setFitBars(true)
         barChart.animateY(1000)
 
-        // Customize X-Axis
         val xAxis = barChart.xAxis
         xAxis.position = XAxis.XAxisPosition.BOTTOM
         xAxis.setDrawGridLines(false)
 
-        // Refresh Chart
         barChart.invalidate()
     }
 }
