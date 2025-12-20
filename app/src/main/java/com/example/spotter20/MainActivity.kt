@@ -33,39 +33,34 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)  // Loads your XML layout file
+        setContentView(R.layout.activity_main) 
 
-        // Initialize location services
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
 
-        // Initialize views
         locationSearchBar = findViewById(R.id.locationSearchBar)
         categoryDropdown = findViewById(R.id.categoryDropdown)
         searchButton = findViewById(R.id.searchButton)
         switchToggle = findViewById(R.id.switch3)  // Find the Switch by its ID
 
-        // Set up Google Map
         val mapFragment = supportFragmentManager.findFragmentById(R.id.map) as SupportMapFragment
         mapFragment.getMapAsync(this)
 
-        // Set up category dropdown
+       
         val categories = arrayOf("Music", "Sports", "Theater", "Comedy", "Festivals")
         val adapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, categories)
         categoryDropdown.setAdapter(adapter)
 
-        // Search button click listener
+        
         searchButton.setOnClickListener {
             fetchEvents()
         }
 
-        // Set listener for the switch to handle toggle events
+        
         switchToggle.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) {
-                // Switch turned ON - Navigate to the New Activity
                 val intent = Intent(this, ChartActivity::class.java)
                 startActivity(intent)
             } else {
-                // Switch turned OFF - Handle the action if needed (in this case, no action is required)
             }
         }
     }
@@ -74,7 +69,7 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
         map = googleMap
         map.uiSettings.isZoomControlsEnabled = true
 
-        // Request location permission and get user's location
+       
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
             map.isMyLocationEnabled = true
             fusedLocationClient.lastLocation.addOnSuccessListener { location ->
@@ -89,7 +84,7 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
         }
     }
 
-    // Handle permission request result
+   
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == 1 && grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
@@ -122,7 +117,7 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
                 try {
                     if (response.has("_embedded")) {
                         val events = response.getJSONObject("_embedded").getJSONArray("events")
-                        map.clear() // Clear old markers
+                        map.clear() 
 
                         var firstEventLatLng: LatLng? = null
 
